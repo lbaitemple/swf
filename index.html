@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SWF Player</title>
+<meta name="description" content="Play Flash SWF files in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%23cfcaf6'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%231b2430'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <h1>SWF Player</h1>
+  <button type="button" class="primary" id="open">Open a SWF file</button>
+  <input type="file" id="file" accept=".swf,application/x-shockwave-flash" hidden>
+</header>
+
+<main>
+  <section class="pasteboard" aria-label="Player">
+    <div class="stage" id="stage">
+      <div class="idle" id="idle">
+        <p class="idle-title" id="idle-title">Drop a SWF file here</p>
+        <p id="idle-text">Or pick one from the library. Files you open from your computer stay on your computer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="properties" id="properties" aria-label="Now playing" hidden>
+    <div class="now">
+      <h2 id="title"></h2>
+      <dl id="facts"></dl>
+    </div>
+    <div class="controls">
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="restart">Restart</button>
+      <button type="button" id="mute">Mute</button>
+      <button type="button" id="full">Full screen</button>
+      <button type="button" id="link">Copy link</button>
+    </div>
+  </section>
+
+  <aside class="library" aria-label="Library">
+    <div class="library-head">
+      <h2>Library</h2>
+      <input type="search" id="filter" placeholder="Filter" aria-label="Filter the library" hidden>
+    </div>
+    <ul id="list"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </aside>
+</main>
+
+<p class="sr" id="status" role="status"></p>
+
+<script src="player.js"></script>
+<script src="ruffle/ruffle.js" defer></script>
+</body>
+</html>
